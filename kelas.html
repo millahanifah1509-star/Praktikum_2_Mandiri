@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Generate Link</title>
+<style>
+  * { box-sizing: border-box; font-family: Arial, sans-serif; }
+  body { background: #d9d9d9; display: flex; justify-content: center; padding: 20px; margin: 0; }
+  .box { width: 850px; background: #f2f2f2; padding: 15px 25px 25px; border: 1px solid #aaa; }
+  .nav { border: 2px solid #000; padding: 6px 20px; margin-bottom: 20px; font-size: 13px; }
+  .nav a { color: #000; text-decoration: none; margin-right: 20px; }
+  .main { display: flex; gap: 30px; padding: 0 10px; }
+  .foto { width: 160px; height: 160px; border: 2px solid #000; object-fit: cover; background: #fff; }
+  .form { flex: 1; display: flex; flex-direction: column; gap: 7px; font-size: 13px; }
+  .row { display: flex; align-items: center; }
+  .row.top { align-items: flex-start; }
+  .lbl { width: 135px; text-align: right; padding-right: 12px; }
+  input, select, textarea { border: 2px solid #000; padding: 4px 6px; font-size: 13px; background: #fff; }
+  textarea { height: 75px; resize: none; }
+  .w340 { width: 340px; } .w250 { width: 250px; } .w220 { width: 220px; }
+  .w310 { width: 310px; } .w55 { width: 55px; }
+  .note { margin-left: 135px; font-size: 11px; }
+  .chk { margin-left: 135px; color: #2e7d32; font-size: 12px; display: flex; flex-direction: column; gap: 4px; }
+  .btn-wrap { text-align: center; margin-top: 20px; }
+  .btn { background: #008000; color: #fff; border: 2px solid #000; padding: 6px 20px; font-weight: bold; cursor: pointer; }
+  .thanks { display: none; text-align: center; padding: 50px 20px; border: 2px solid #000; background: #fff; margin: 15px 10px; }
+  .thanks h2 { color: #008000; font-size: 28px; margin-bottom: 10px; }
+</style>
+</head>
+<body>
+<div class="box">
+  <div class="nav">
+    <a href="#">Home</a> | <a href="#">Generate Link</a> | 
+    <a href="#">Transaction History</a> | <a href="#">Policy</a> | <a href="#">Logout</a>
+  </div>
+
+  <div id="form">
+    <div class="main">
+      <img class="foto" src="img/macbook (1).jpg" alt="">
+
+      <div class="form">
+        <div class="row"><div class="lbl">Title Here</div><input class="w340" value="MacBook Air £800"></div>
+        <div class="row top"><div class="lbl">Description :</div><textarea class="w340">Year : 2009
+Model :
+Condition : Mint</textarea></div>
+        <div class="row"><div class="lbl">Account Number :</div><input class="w340" value="123-456-789-0"></div>
+        <div class="row"><div class="lbl">Bank</div>
+          <select class="w220"><option>HSBC</option><option>BCA</option><option>Mandiri</option></select>
+        </div>
+        <div class="row"><div class="lbl">Account Holder :</div><input class="w250" value="Name Here"></div>
+        <div class="row"><div class="lbl">Transaction</div><input class="w55" type="number" value="1" min="1"></div>
+        <div class="note">* if the transaction is for 3 person, choose 3 from the drop-down list</div>
+        <div class="chk">
+          <label><input type="checkbox" checked> Send to Mobile Phone</label>
+          <label><input type="checkbox" checked> Send to Email</label>
+        </div>
+        <div class="row"><div class="lbl">Send to Mobile Phone</div><input class="w310" value="1234567890, 1234567891"></div>
+        <div class="row"><div class="lbl">Send to Email :</div><input class="w340" value="mfm2g13@aston.ac.uk, fys_06@yahoo.com"></div>
+      </div>
+    </div>
+
+    <div class="btn-wrap">
+      <button class="btn" onclick="selesai()">Generate Nutir Link</button>
+    </div>
+  </div>
+
+  <div class="thanks" id="thanks">
+    <h2>Terima Kasih!</h2>
+    <p>Transaksi Anda telah selesai dan berhasil diproses.</p>
+    <button class="btn" onclick="kembali()">Kembali ke Form</button>
+  </div>
+</div>
+
+<script>
+  function selesai() {
+    document.getElementById('form').style.display = 'none';
+    document.getElementById('thanks').style.display = 'block';
+  }
+  function kembali() {
+    document.getElementById('thanks').style.display = 'none';
+    document.getElementById('form').style.display = 'block';
+  }
+</script>
+</body>
+</html>
